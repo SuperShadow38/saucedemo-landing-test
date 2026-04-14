@@ -1,0 +1,10 @@
+ntt\e2e\pages\CartPage.class
+ntt\e2e\pages\CheckoutCompletePage.class
+ntt\e2e\pages\LoginPage.class
+ntt\e2e\steps\SauceDemoPurchaseSteps.class
+ntt\e2e\tests\SauceDemoPurchaseFlowIT.class
+ntt\e2e\pages\CheckoutInformationPage.class
+ntt\e2e\model\CheckoutCustomer.class
+ntt\e2e\webdriver\CustomEdgeDriverSource.class
+ntt\e2e\pages\CheckoutOverviewPage.class
+ntt\e2e\pages\ProductsPage.class

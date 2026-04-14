@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="ntt.e2e.tests.SauceDemoPurchaseFlowIT" skipped="0" tests="1" time="3.21" timestamp="2026-04-13 09:14:23"><testcase classname="ntt.e2e.tests.SauceDemoPurchaseFlowIT" name="Should complete the SauceDemo purchase flow successfully"/></testsuite>

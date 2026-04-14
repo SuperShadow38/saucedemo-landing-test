@@ -1,0 +1,48 @@
+Hallazgos y conclusiones de la automatizacion E2E con Serenity BDD
+
+Fecha de validacion:
+- 13 de abril de 2026
+
+Resumen del ejercicio implementado:
+1. Se implemento una automatizacion E2E para SauceDemo usando Serenity BDD sobre Maven y JUnit.
+2. El flujo cubre de punta a punta:
+   - login con standard_user / secret_sauce
+   - agregado de dos productos al carrito
+   - visualizacion del carrito
+   - checkout con formulario
+   - finalizacion de la compra
+   - validacion del mensaje final de confirmacion
+
+Resultado de la ejecucion validada:
+3. La suite se ejecuto correctamente con:
+   - comando: mvn clean verify
+   - resultado final: BUILD SUCCESS
+   - escenarios ejecutados: 1
+   - escenarios exitosos: 1
+
+Hallazgos tecnicos relevantes:
+4. El proveedor interno de Edge de Serenity 5.2.2 presento un problema al crear EdgeDriver, arrojando una conversion invalida entre ChromeOptions y EdgeOptions.
+5. Para estabilizar la ejecucion se implemento un driver provisto personalizado:
+   - ntt.e2e.webdriver.CustomEdgeDriverSource
+   Este enfoque permitio ejecutar la prueba de forma consistente con Microsoft Edge en modo headless.
+
+6. El sitio SauceDemo actualmente muestra el texto final:
+   Thank you for your order!
+   Mientras que el enunciado pide validar:
+   THANK YOU FOR YOUR ORDER
+   La validacion final se implemento normalizando mayusculas, espacios y signos de puntuacion para comprobar el mismo mensaje funcional sin volver fragil la prueba por formato visual.
+
+7. Durante la ejecucion aparecio una advertencia de compatibilidad CDP entre Edge 146 y la version de Selenium resuelta por Serenity.
+   La automatizacion paso correctamente, pero es recomendable mantener actualizadas las dependencias de Serenity/Selenium cuando cambie la version principal del navegador.
+
+Conclusion:
+8. El ejercicio E2E solicitado fue implementado y validado satisfactoriamente en Serenity BDD.
+9. El proyecto queda reproducible mediante Maven, con reporte HTML de Serenity y documentacion de ejecucion incluida.
+
+Recomendaciones:
+10. Si el navegador Microsoft Edge se actualiza en el equipo, volver a ejecutar la suite para confirmar que no aparezcan nuevas incompatibilidades de driver.
+11. Si se desea mayor cobertura, ampliar la suite con:
+   - validaciones negativas de login
+   - remocion de productos del carrito
+   - validacion de totales del checkout
+   - ejecucion multi-browser
